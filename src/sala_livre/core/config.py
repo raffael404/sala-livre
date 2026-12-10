@@ -6,4 +6,5 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://sala_livre:sala_livre@localhost:5432/sala_livre"
 
+
 settings = Settings()

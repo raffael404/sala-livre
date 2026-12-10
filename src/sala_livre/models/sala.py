@@ -15,6 +15,4 @@ class Sala(Base):
     capacidade: Mapped[int]
     localizacao: Mapped[str] = mapped_column(String(100))
     ativa: Mapped[bool] = mapped_column(server_default=true())
-    criada_em: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now()
-    )
+    criada_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
