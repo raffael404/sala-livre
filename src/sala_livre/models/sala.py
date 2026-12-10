@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import CheckConstraint, DateTime, String, func, true
 from sqlalchemy.orm import Mapped, mapped_column
 
-from core.database import Base
+from sala_livre.core.database import Base
 
 
 class Sala(Base):

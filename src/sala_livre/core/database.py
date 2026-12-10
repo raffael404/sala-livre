@@ -1,7 +1,7 @@
 from sqlalchemy import MetaData, create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-from core.config import settings
+from sala_livre.core.config import settings
 
 NAMING_CONVENTION = {
     "ix": "ix_%(column_0_label)s",
