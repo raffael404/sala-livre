@@ -19,6 +19,9 @@ dependencies = [
     "uvicorn[standard]>=0.56.0",
 ]
 
+[project.scripts]
+sala-livre = "sala_livre.cli:main"
+
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
