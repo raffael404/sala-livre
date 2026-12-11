@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 
 from sqlalchemy import MetaData, create_engine
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from sala_livre.core.config import settings
@@ -25,3 +26,7 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False
 def get_session() -> Iterator[Session]:
     with SessionLocal() as session:
         yield session
+
+
+def constraint_violada(erro: IntegrityError) -> str | None:
+    return erro.orig.diag.constraint_name
