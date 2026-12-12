@@ -65,7 +65,7 @@ def main() -> None:
     def reservar(token: str) -> tuple[int, str]:
         largada.wait()
         status, resposta = post(f"{args.url}/reservas", corpo, token)
-        return status, resposta.get("detail", "reserva criada")
+        return status, resposta.get("mensagem", "reserva criada")
 
     with ThreadPoolExecutor(max_workers=args.n) as executor:
         resultados = Counter(executor.map(reservar, tokens))
