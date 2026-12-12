@@ -229,6 +229,12 @@ tests/
   - Deploy público.
   - Frontend.
 - **Rate limiting no login:** um limite por IP e por email (por exemplo, com Redis), devolvendo 429.
+- **Horário de funcionamento configurável no banco:**
+  - Hoje a janela de 07:00 às 20:00 da R4 é uma constante no código (`HORA_ABERTURA` e `HORA_FECHAMENTO` em `regras_reserva.py`), e mudá-la exige um novo deploy.
+  - O ideal seria guardá-la no banco, editável por um admin, e eventualmente por sala ou por dia da semana (por exemplo, um auditório que abre mais tarde ou o sábado com horário reduzido).
+  - A mesma ideia vale para os outros limites hoje fixos: duração mínima e máxima (R3), limite de reservas futuras (R5) e antecedência do cancelamento (R6).
+  - As funções de regra continuariam puras: o service leria a configuração e a passaria como parâmetro, assim como já faz com o "agora".
+  - Mudar o horário valeria só para novas reservas. As reservas existentes fora da nova janela continuariam válidas, como acontece com as salas desativadas.
 - **Cache de disponibilidade:** cache por `(sala, dia)`, invalidado na criação ou no cancelamento de reservas daquela sala e daquele dia, e com expiração curta, porque o "agora" muda o resultado do dia corrente.
 - **Health check de prontidão** (`/health/ready`), executando `SELECT 1` no banco.
 - **Gestão de usuários:** promover ou desativar usuários, troca de senha.
