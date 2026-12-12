@@ -44,3 +44,15 @@ def listar(
         consulta.order_by(Reserva.inicio, Reserva.id).offset(offset).limit(limite)
     ).all()
     return list(reservas), total
+
+
+def listar_ativas_no_periodo(
+    session: Session, sala_id: int, inicio: datetime, fim: datetime
+) -> list[Reserva]:
+    consulta = select(Reserva).where(
+        Reserva.sala_id == sala_id,
+        Reserva.status == StatusReserva.ATIVA,
+        Reserva.inicio < fim,
+        Reserva.fim > inicio,
+    )
+    return list(session.scalars(consulta.order_by(Reserva.inicio)).all())

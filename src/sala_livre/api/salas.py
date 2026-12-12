@@ -1,11 +1,13 @@
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 
 from sala_livre.api.deps import SessionDep, exigir_admin, get_usuario_atual
+from sala_livre.schemas.disponibilidade import DisponibilidadeResponse, IntervaloResponse
 from sala_livre.schemas.paginacao import Pagina, PaginacaoParams
 from sala_livre.schemas.sala import SalaCreate, SalaResponse, SalaUpdate
-from sala_livre.services import sala_service
+from sala_livre.services import disponibilidade_service, sala_service
 
 router = APIRouter(prefix="/salas", tags=["salas"], dependencies=[Depends(get_usuario_atual)])
 
@@ -36,3 +38,15 @@ def criar_sala(dados: SalaCreate, session: SessionDep) -> SalaResponse:
 @router.patch("/{sala_id}", dependencies=[Depends(exigir_admin)])
 def atualizar_sala(sala_id: int, dados: SalaUpdate, session: SessionDep) -> SalaResponse:
     return SalaResponse.model_validate(sala_service.atualizar(session, sala_id, dados))
+
+
+@router.get("/{sala_id}/disponibilidade")
+def consultar_disponibilidade(
+    sala_id: int, data: date, session: SessionDep
+) -> DisponibilidadeResponse:
+    intervalos = disponibilidade_service.consultar(session, sala_id, data)
+    return DisponibilidadeResponse(
+        sala_id=sala_id,
+        data=data,
+        intervalos_livres=[IntervaloResponse.model_validate(intervalo) for intervalo in intervalos],
+    )
