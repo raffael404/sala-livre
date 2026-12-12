@@ -33,6 +33,12 @@ def listar_reservas(
     )
 
 
+@router.get("/{reserva_id}")
+def obter_reserva(reserva_id: int, usuario: UsuarioAtual, session: SessionDep) -> ReservaResponse:
+    reserva = reserva_service.obter(session, reserva_id, usuario)
+    return ReservaResponse.model_validate(reserva)
+
+
 @router.post("/{reserva_id}/cancelar")
 def cancelar_reserva(
     reserva_id: int, usuario: UsuarioAtual, session: SessionDep
