@@ -15,5 +15,17 @@ services:
       timeout: 3s
       retries: 10
 
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://sala_livre:sala_livre@db:5432/sala_livre
+      # Em produção, defina JWT_SECRET no ambiente ou no .env; o valor padrão é só para avaliação local
+      JWT_SECRET: ${JWT_SECRET:-segredo-de-desenvolvimento-troque-em-producao}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
