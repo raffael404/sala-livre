@@ -20,3 +20,7 @@ class NaoEncontradoError(ErroAplicacao):
 
 class ConflitoError(ErroAplicacao):
     status_code = 409
+
+
+class RegraNegocioError(ErroAplicacao):
+    status_code = 422

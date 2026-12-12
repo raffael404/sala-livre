@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     jwt_secret: str
     jwt_algoritmo: str = "HS256"
     jwt_expiracao_minutos: int = 60
+    fuso_horario: str = "America/Sao_Paulo"
 
 
 settings = Settings()
