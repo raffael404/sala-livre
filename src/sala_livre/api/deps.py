@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from sala_livre.core.database import get_session
 from sala_livre.core.exceptions import NaoAutenticadoError, ProibidoError
 from sala_livre.core.security import ler_usuario_id_do_token
-from sala_livre.models.usuario import Usuario, Papel
+from sala_livre.models.usuario import Papel, Usuario
 from sala_livre.repositories import usuario_repository
 
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -34,11 +34,11 @@ def get_usuario_atual(
 
 UsuarioAtual = Annotated[Usuario, Depends(get_usuario_atual)]
 
-def exigir_admin(
-    usuario: UsuarioAtual
-) -> Usuario:
+
+def exigir_admin(usuario: UsuarioAtual) -> Usuario:
     if usuario.papel != Papel.ADMIN:
         raise ProibidoError("Acesso restrito a administradores")
     return usuario
+
 
 AdminAtual = Annotated[Usuario, Depends(exigir_admin)]

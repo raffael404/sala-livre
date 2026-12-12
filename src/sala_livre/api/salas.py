@@ -12,9 +12,9 @@ router = APIRouter(prefix="/salas", tags=["salas"], dependencies=[Depends(get_us
 
 @router.get("")
 def listar_salas(
-    session: SessionDep, paginacao: Annotated[PaginacaoParams, Query()]
+    session: SessionDep, paginacao: Annotated[PaginacaoParams, Query()], ativa: bool | None = None
 ) -> Pagina[SalaResponse]:
-    salas, total = sala_service.listar(session, paginacao)
+    salas, total = sala_service.listar(session, paginacao, ativa)
     return Pagina(
         itens=[SalaResponse.model_validate(sala) for sala in salas],
         total=total,

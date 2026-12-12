@@ -16,8 +16,12 @@ def obter(session: Session, sala_id: int) -> Sala:
     return sala
 
 
-def listar(session: Session, paginacao: PaginacaoParams) -> tuple[list[Sala], int]:
-    return sala_repository.listar(session, offset=paginacao.offset, limite=paginacao.tamanho)
+def listar(
+    session: Session, paginacao: PaginacaoParams, ativa: bool | None
+) -> tuple[list[Sala], int]:
+    return sala_repository.listar(
+        session, ativa=ativa, offset=paginacao.offset, limite=paginacao.tamanho
+    )
 
 
 def criar(session: Session, dados: SalaCreate) -> Sala:
